@@ -7,15 +7,16 @@ Sitio de una sola página para la terapia integral bioenergética y biomagnetism
 - Botón flotante de WhatsApp y aviso de privacidad incluidos.
 
 ```
-index.html                 ← página principal
-aviso-de-privacidad.html   ← aviso de privacidad (completar los datos en amarillo)
-assets/css/styles.css      ← colores y diseño
-assets/js/config.js        ← aquí va la URL del formulario (paso 2)
-assets/js/main.js          ← menú, validación y envío del formulario
-assets/img/                ← logo BH (logo-bh.svg), fotos, patrones de arcos
-assets/img/iconos/         ← tus 6 iconos en SVG (imanes, manos, hoja, calendario, ubicación, mensaje)
-google-apps-script/Code.gs ← script que guarda los registros en Google Sheets
+index.html                ← página principal
+aviso-de-privacidad.html  ← aviso de privacidad (completar los datos en amarillo)
+styles.css                ← colores y diseño
+config.js                 ← aquí va la URL del formulario (paso 2)
+main.js                   ← menú, validación y envío del formulario
+Code.gs                   ← script que guarda los registros en Google Sheets
+*.jpg / *.webp / *.svg    ← fotos, logo BH, iconos (iconos.svg) y patrones
 ```
+
+Todos los archivos van sueltos en la raíz del repositorio, sin carpetas.
 
 ---
 
@@ -24,7 +25,7 @@ google-apps-script/Code.gs ← script que guarda los registros en Google Sheets
 1. Entra a <https://github.com> con tu cuenta y pulsa **New** (nuevo repositorio).
 2. Ponle un nombre, por ejemplo `heidy-bioenergetica`. Márcalo como **Public** y pulsa **Create repository**.
 3. En la página del repositorio pulsa **uploading an existing file** (o **Add file → Upload files**).
-4. Descomprime el .zip en tu computadora. Abre la carpeta `heidy-site` y **arrastra todo su contenido** a la página de GitHub: los archivos y las carpetas `assets` y `google-apps-script`. No arrastres la carpeta `heidy-site` misma.
+4. Descomprime el .zip en tu computadora. Selecciona todos los archivos y arrástralos a la página de GitHub.
 5. Abajo pulsa **Commit changes**.
 6. Ve a **Settings → Pages**. En *Branch* elige `main` y la carpeta `/ (root)`, y pulsa **Save**.
 7. Espera de 1 a 2 minutos y recarga la página. Arriba aparece la dirección del sitio, por ejemplo:
@@ -40,7 +41,7 @@ Haz estos pasos **con la cuenta de Google de Heidy**, que es la que recibirá lo
 
 1. Entra a <https://sheets.new> para crear una hoja de cálculo nueva. Nómbrala, por ejemplo, **Registros sitio web**.
 2. En el menú pulsa **Extensiones → Apps Script**.
-3. Borra todo el código que aparece. Pega el contenido completo de `google-apps-script/Code.gs` y guarda con el ícono de disquete.
+3. Borra todo el código que aparece. Pega el contenido completo de `Code.gs` y guarda con el ícono de disquete.
 4. Opcional: al inicio del código, en `CONFIG`, puedes ajustar dos cosas:
    - `CORREO_AVISO`: el correo que recibe cada aviso. Si lo dejas vacío, llega al dueño de la hoja.
    - `CONFIRMAR_A_CLIENTE`: con `true`, la persona recibe un correo de “Recibí tus datos”. Ponlo en `false` si no lo quieres.
@@ -52,7 +53,7 @@ Haz estos pasos **con la cuenta de Google de Heidy**, que es la que recibirá lo
    - *Ejecutar como*: **Yo**.
    - *Quién tiene acceso*: **Cualquier usuario**. Esto solo permite que el formulario envíe datos; nadie puede ver la hoja.
    - Pulsa **Implementar** y copia la **URL de la aplicación web**, la que termina en `/exec`.
-7. En GitHub abre `assets/js/config.js`, pulsa el lápiz ✏️ para editarlo y pega la URL entre las comillas:
+7. En GitHub abre `config.js`, pulsa el lápiz ✏️ para editarlo y pega la URL entre las comillas:
    ```js
    FORM_ENDPOINT: "https://script.google.com/macros/s/AKfy.../exec",
    ```
@@ -68,7 +69,7 @@ Haz estos pasos **con la cuenta de Google de Heidy**, que es la que recibirá lo
 ## 3. Antes de anunciar el sitio
 
 - [ ] **Aviso de privacidad** (`aviso-de-privacidad.html`): reemplaza los textos entre corchetes que se ven en amarillo: domicilio, correo de contacto y fecha. Es un modelo base conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (2025). Conviene que lo revise un abogado.
-- [ ] **Imagen para compartir**: en `index.html`, cambia `content="assets/img/og-image.jpg"` por la dirección completa, por ejemplo `https://TU-USUARIO.github.io/heidy-bioenergetica/assets/img/og-image.jpg`. Así se ve bien la vista previa al compartir el enlace en WhatsApp o Facebook.
+- [x] **Imagen para compartir**: ya apunta a `https://heidybiomagh.github.io/og-image.jpg`.
 - [ ] **Enlaza el sitio** en la biografía de Instagram y en Facebook. Para saber de dónde llegan los registros, agrega `?utm_source=instagram` al final del enlace. Ese dato aparece en la columna *Campaña* de la hoja.
 
 ## 4. Cambios comunes
@@ -76,8 +77,8 @@ Haz estos pasos **con la cuenta de Google de Heidy**, que es la que recibirá lo
 | Quiero cambiar… | Dónde |
 |---|---|
 | Precios o textos | `index.html`: busca el texto con Ctrl+F y edítalo en GitHub (lápiz ✏️) |
-| Número de WhatsApp | `index.html` (busca `525567870403`), `assets/js/config.js` y `Code.gs` |
-| Fotos | Sube la nueva imagen a `assets/img/` con el **mismo nombre** y súbela en `.jpg` y `.webp` (o borra el `.webp`). Fotos actuales: `calma` (portada), `rio` (¿Te identificas?), `imanes` (bioenergética), `sesion-imanes` (proceso), `heidy` (sobre mí) y `lluvia` (fondo del taller) |
-| Colores | Al inicio de `assets/css/styles.css`, en la sección `:root` (paleta de marca: #00563F, #7BA375, #A575BD, #FCF6ED, #293B32) |
-| Iconos | Cambia el nombre después de `#` en `<use href="assets/img/iconos.svg#hoja"/>` por `imanes`, `manos`, `hoja`, `calendario`, `ubicacion` o `mensaje` |
+| Número de WhatsApp | `index.html` (busca `525567870403`), `config.js` y `Code.gs` |
+| Fotos | Sube la nueva imagen a la raíz del repositorio con el **mismo nombre** y súbela en `.jpg` y `.webp` (o borra el `.webp`). Fotos actuales: `calma` (portada), `rio` (¿Te identificas?), `imanes` (bioenergética), `sesion-imanes` (proceso), `heidy` (sobre mí) y `lluvia` (fondo del taller) |
+| Colores | Al inicio de `styles.css`, en la sección `:root` (paleta de marca: #00563F, #7BA375, #A575BD, #FCF6ED, #293B32) |
+| Iconos | Cambia el nombre después de `#` en `<use href="iconos.svg#hoja"/>` por `imanes`, `manos`, `hoja`, `calendario`, `ubicacion` o `mensaje` |
 | Dominio propio (ej. heidymunoz.com) | Settings → Pages → *Custom domain* (el dominio se compra aparte) |
