@@ -48,15 +48,16 @@
 
   var SERVICIOS = {
     terapia: "Terapia integral bioenergética",
-    taller: "Taller Bioenergética Total",
+    taller: "Taller en línea",
     tarot: "Lectura de tarot",
     info: "Información general"
   };
-  var SOLO_EN_LINEA = ["Taller Bioenergética Total", "Lectura de tarot"];
+  var SOLO_EN_LINEA = ["Taller en línea", "Lectura de tarot"];
 
   var alerta = document.getElementById("alerta");
   var btn = document.getElementById("btn-enviar");
   var campoModalidad = document.getElementById("campo-modalidad");
+  var campoTaller = document.getElementById("campo-taller");
   var gracias = document.getElementById("gracias");
 
   function elegirServicio(valor) {
@@ -68,6 +69,7 @@
     var servicio = form.servicio.value;
     var soloLinea = SOLO_EN_LINEA.indexOf(servicio) !== -1;
     campoModalidad.hidden = soloLinea;
+    if (campoTaller) campoTaller.hidden = servicio !== SERVICIOS.taller;
     if (soloLinea) form.querySelector('input[name="modalidad"][value="En línea"]').checked = true;
   }
   form.querySelectorAll('input[name="servicio"]').forEach(function (r) { r.addEventListener("change", actualizarModalidad); });
@@ -77,6 +79,8 @@
     a.addEventListener("click", function () {
       var clave = a.getAttribute("data-servicio");
       if (SERVICIOS[clave]) elegirServicio(SERVICIOS[clave]);
+      var taller = a.getAttribute("data-taller");
+      if (clave === "taller" && form.taller) form.taller.value = taller || "";
     });
   });
 
@@ -150,7 +154,9 @@
       lada: lada,
       celular: soloDigitos(form.celular.value),
       correo: form.correo.value.trim().toLowerCase(),
-      servicio: form.servicio.value,
+      servicio: (form.servicio.value === SERVICIOS.taller && form.taller && form.taller.value)
+        ? "Taller: " + form.taller.value
+        : form.servicio.value,
       modalidad: form.modalidad.value,
       horario: form.horario.value,
       origen: form.origen.value,
@@ -170,7 +176,7 @@
       "Celular: " + (d.lada ? d.lada + " " : "") + d.celular,
       "Correo: " + d.correo
     ];
-    if (SOLO_EN_LINEA.indexOf(d.servicio) === -1) lineas.push("Modalidad: " + d.modalidad);
+    if (SOLO_EN_LINEA.indexOf(d.servicio) === -1 && d.servicio.indexOf("Taller") !== 0) lineas.push("Modalidad: " + d.modalidad);
     if (d.horario) lineas.push("Horario: " + d.horario);
     if (d.mensaje) lineas.push("Mensaje: " + d.mensaje);
     return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(lineas.join("\n"));

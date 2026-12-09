@@ -353,6 +353,107 @@ p { margin: 0 0 1em; }
 .taller-caja .nota { text-align: center; margin: 12px 0 0; }
 @media (max-width: 900px) { .taller .contenedor { grid-template-columns: 1fr; gap: 36px; } }
 
+/* ---------- Talleres ---------- */
+.talleres {
+  color: #e6ede1;
+  background-color: var(--verde);
+  background-image: linear-gradient(rgba(0, 70, 51, .9), rgba(0, 58, 42, .94)), url("lluvia.webp");
+  background-size: cover; background-position: center;
+}
+.talleres h2 { color: #fff; }
+.talleres .eyebrow { color: #e2cdee; }
+.talleres .lead { color: #e6ede1; }
+.talleres-datos {
+  list-style: none; padding: 0; margin: 26px 0 40px;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 14px;
+}
+.talleres-datos li {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18);
+  border-radius: 999px; padding: 8px 16px; font-weight: 600; font-size: .95rem; color: #fff;
+}
+.talleres-datos .icono-svg { width: 22px; height: 22px; color: #cfe3c5; }
+
+.talleres-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 1020px) { .talleres-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .talleres-grid { grid-template-columns: 1fr; } }
+
+.taller-card {
+  background: var(--marfil); color: var(--texto);
+  border-radius: var(--radio); padding: 26px 24px 22px;
+  display: flex; flex-direction: column; gap: 14px;
+  box-shadow: 0 14px 34px rgba(0, 30, 20, .25);
+  height: 100%;
+}
+.taller-card h3 { font-size: 1.4rem; margin: 0; }
+.taller-tag {
+  align-self: flex-start; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  background: var(--verde-claro); color: var(--verde); padding: 5px 12px; border-radius: 999px;
+}
+#bienestar-emocional .taller-tag, #equilibrio-astral .taller-tag, #bienestar-mental .taller-tag { background: var(--lila); color: var(--lavanda); }
+.taller-frase { font-family: var(--serif); font-style: italic; color: var(--lavanda); font-size: 1.08rem; margin: -4px 0 0; }
+.taller-desc { margin: 0; font-size: .98rem; }
+.taller-dur { display: flex; align-items: center; gap: 8px; margin: 2px 0 0; font-weight: 700; color: var(--verde); font-size: .95rem; }
+.taller-dur .icono-svg { width: 22px; height: 22px; }
+.taller-cuerpo { display: flex; flex-direction: column; gap: 10px; }
+
+.taller-temario { border-top: 1px solid var(--linea); padding-top: 4px; }
+.taller-temario summary {
+  list-style: none; cursor: pointer; padding: 10px 28px 10px 0; position: relative;
+  font-weight: 700; color: var(--verde); font-size: .97rem;
+}
+.taller-temario summary::-webkit-details-marker { display: none; }
+.taller-temario summary::after {
+  content: "+"; position: absolute; right: 2px; top: 50%; transform: translateY(-50%);
+  font-size: 1.4rem; font-weight: 400; color: var(--lavanda); transition: transform .2s ease;
+}
+.taller-temario[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.taller-temario ul { list-style: none; padding: 0; margin: 4px 0 6px; display: grid; gap: 8px; }
+.taller-temario li { display: flex; gap: 10px; font-size: .94rem; line-height: 1.45; }
+.taller-temario li::before {
+  content: "✓"; flex: none; width: 20px; height: 20px; border-radius: 50%; margin-top: 1px;
+  background: var(--verde-claro); color: var(--verde); display: grid; place-items: center; font-size: .72rem; font-weight: 700;
+}
+.taller-pie { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 6px; }
+.taller-precio { font-family: var(--serif); font-size: 1.6rem; font-weight: 700; color: var(--verde); font-variant-numeric: lining-nums; }
+.taller-pie .btn { min-height: 46px; padding: 11px 20px; }
+
+.taller-foto { margin: -26px -24px 2px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radio) var(--radio) 0 0; }
+.taller-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.taller-card:hover .taller-foto img { transform: scale(1.04); }
+.taller-foto.patron { display: grid; place-items: center; background: var(--verde-claro) url("arcos-salvia.svg") center / 140% auto no-repeat; }
+.taller-foto.patron.lila { background: var(--lila) url("arcos-lila.svg") center / 140% auto no-repeat; }
+.patron-icono { width: 88px; height: 88px; border-radius: 50%; background: var(--marfil); display: grid; place-items: center; box-shadow: var(--sombra); }
+.patron-icono .icono-svg { width: 48px; height: 48px; color: var(--verde); }
+.taller-foto.patron.lila .patron-icono .icono-svg { color: var(--lavanda); }
+
+/* Tarjeta destacada: Bioenergética Total */
+.taller-card.destacado {
+  grid-column: 1 / -1;
+  display: grid; grid-template-columns: 1.1fr 1fr; gap: 10px 40px; padding: 34px 36px;
+  background: linear-gradient(135deg, var(--marfil) 0%, var(--marfil) 60%, var(--lila) 100%);
+}
+.taller-card.destacado h3 { font-size: 1.9rem; }
+.taller-card.destacado .taller-tag { background: var(--verde); color: #fff; }
+.taller-card.destacado .taller-temario { border-top: 0; padding-top: 0; grid-row: span 2; }
+.taller-card.destacado .taller-temario summary { pointer-events: none; padding-right: 0; }
+.taller-card.destacado .taller-temario summary::after { display: none; }
+.taller-card.destacado .taller-pie { grid-column: 1; justify-content: flex-start; gap: 24px; }
+@media (max-width: 760px) {
+  .taller-card.destacado { grid-template-columns: 1fr; padding: 26px 24px 22px; }
+  .taller-card.destacado .taller-temario { grid-row: auto; }
+}
+
+.talleres-incluye {
+  margin-top: 34px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18);
+  border-radius: var(--radio); padding: 28px 30px; text-align: center;
+}
+.talleres-incluye h3 { color: #fff; font-size: 1.4rem; }
+.talleres-incluye ul { list-style: none; padding: 0; margin: 14px 0 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px; }
+.talleres-incluye li { display: flex; gap: 8px; align-items: center; color: #fff; font-weight: 600; }
+.talleres-incluye li::before { content: "✓"; color: #cfe3c5; font-weight: 700; }
+.talleres-incluye p { color: #d9e6d3; max-width: 620px; margin: 0 auto 18px; }
+
 /* ---------- Redes ---------- */
 .redes { background: var(--lila); }
 .redes-botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 10px; }
@@ -491,3 +592,8 @@ p { margin: 0 0 1em; }
 .revelar { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
 .revelar.visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .revelar { opacity: 1; transform: none; transition: none; } }
+@media (max-width: 640px) {
+  .talleres-incluye { text-align: left; padding: 24px 22px; }
+  .talleres-incluye ul { flex-direction: column; align-items: flex-start; }
+  .talleres-incluye li { align-items: flex-start; }
+}
