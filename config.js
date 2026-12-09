@@ -8,6 +8,6 @@
  * abre WhatsApp con los datos de la persona para que te los envíe.
  */
 window.SITIO_CONFIG = {
-  FORM_ENDPOINT: "",
+    FORM_ENDPOINT: "https://script.google.com/macros/s/AKfycbzR_qHeZ8fQWt0pbRm-C9RtrlQDZY80138NUbPufbSx5-TCyL-mXGd2r6JM2tbDVpUG/exec",
   WHATSAPP: "525567870403"
 };
